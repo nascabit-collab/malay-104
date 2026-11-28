@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายวิชา 11-034-104 การใช้ภาษามลายูในชีวิตประจำวัน</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f5c4c;
+      --primary-dark: #093d32;
+      --accent: #f59e0b;
+      --bg: #f0f5f3;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(15, 92, 76, 0.2);
+    }
+    .course-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+    .search-box {
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+    .unit-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .unit-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .unit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 92, 76, 0.12);
+      border-color: var(--primary);
+    }
+    .unit-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .unit-num {
+      background: #e6f4f1;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      min-width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .unit-info h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+      line-height: 1.35;
+    }
+    .unit-info span {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: block;
+    }
+    .unit-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+    .unit-card.ready .unit-btn {
+      background: var(--accent);
+      color: #1e293b;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <div class="course-badge">รายวิชา 11-034-104 • 3 หน่วยกิต</div>
+    <h1>การใช้ภาษามลายูในชีวิตประจำวัน<br>(Malay for Daily Life)</h1>
+    <p>สื่อการเรียนรู้ออนไลน์เชิงโต้ตอบ ครบทั้ง 16 หน่วยการเรียนรู้ (Self-study 20 หน้า & ระบบทดสอบ 4 ขั้นตอน)</p>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" onkeyup="filterUnits()" placeholder="🔍 ค้นหาชื่อหน่วยเรียน หรือหัวข้อไวยากรณ์...">
+  </div>
+
+  <div class="unit-grid" id="unitList">
+    <a href="https://nascabit-collab.github.io/malay-unit01/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">01</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 1: ความรู้พื้นฐานภาษามลายู</h3>
+          <span>Latar Belakang Bahasa Melayu</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit02/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">02</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 2: ตัวอักษรในภาษามลายู</h3>
+          <span>Abjad dan Sistem Ejaan dalam Bahasa Melayu</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit03/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">03</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 3: การกล่าวทักทาย</h3>
+          <span>Sapaan Pertemuan dalam Bahasa Melayu</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit04/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">04</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 4: การแนะนำตัวเองและผู้อื่น</h3>
+          <span>Memperkenalkan Diri dan Orang Lain</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit05/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">05</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 5: วัน เดือน ปี</h3>
+          <span>Tanggal Hari Bulan dan Tahun</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit06/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">06</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 6: ครอบครัว</h3>
+          <span>Keluarga dan Ayat Tunggal</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit07/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">07</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 7: สิ่งต่างๆ รอบตัว</h3>
+          <span>Objek Sekeliling</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit08/" class="unit-card ready">
+      <div class="unit-left">
+        <div class="unit-num">08</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 8: ประโยคคำถาม</h3>
+          <span>Ayat Tanya dan Kata Tanya</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit09/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">09</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 9: ตัวเลขและเวลา</h3>
+          <span>Nombor dan Masa</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit10/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">10</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 10: คำลักษณนาม</h3>
+          <span>Penjodoh Bilangan</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit11/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">11</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 11: ตำแหน่งและทิศทาง</h3>
+          <span>Kata Arah dalam Bahasa Melayu</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit12/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">12</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 12: สอบถามเส้นทางและป้ายบอกทาง</h3>
+          <span>Bertanya Jalan dan Papan Tanda</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit13/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">13</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 13: ประโยคพื้นฐานภาษามลายู</h3>
+          <span>Ayat Dasar Bahasa Melayu</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit14/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">14</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 14: อาชีพและกิจกรรมต่างๆ ประจำวัน</h3>
+          <span>Pekerjaan dan Aktiviti Harian</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit15/" class="unit-card">
+      <div class="unit-left">
+        <div class="unit-num">15</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 15: ระดับขั้นการเปรียบเทียบคำคุณศัพท์</h3>
+          <span>Kata Adjektif dan Darjah Perbandingan</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+
+    <a href="https://nascabit-collab.github.io/malay-unit16/" class="unit-card ready">
+      <div class="unit-left">
+        <div class="unit-num">16</div>
+        <div class="unit-info">
+          <h3>หน่วยที่ 16: กริยาช่วยภาษามลายู</h3>
+          <span>Kata Bantu Aspek dan Kata Bantu Ragam</span>
+        </div>
+      </div>
+      <div class="unit-btn">เข้าเรียน</div>
+    </a>
+  </div>
+
+  <div class="footer-note">
+    พัฒนาสื่อการสอนโดย Cikgu Sulaiman Smahae • รายวิชา 11-034-104
+  </div>
+</div>
+
+<script>
+  function filterUnits() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.unit-card');
+    cards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(input) ? 'flex' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
