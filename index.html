@@ -4,16 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>รายวิชา 11-034-104 การใช้ภาษามลายูในชีวิตประจำวัน</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #0f5c4c;
       --primary-dark: #093d32;
+      --secondary: #0284c7;
       --accent: #f59e0b;
+      --success: #10b981;
       --bg: #f0f5f3;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
+      --font-scale: 1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,10 +24,11 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 40px;
+      padding-bottom: 50px;
+      font-size: calc(16px * var(--font-scale));
     }
     .container {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -33,29 +37,159 @@
       color: #fff;
       border-radius: 20px;
       padding: 24px 20px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 25px rgba(15, 92, 76, 0.2);
+      position: relative;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .course-badge {
       display: inline-block;
-      background: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.16);
       padding: 4px 12px;
       border-radius: 50px;
       font-size: 0.85rem;
-      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .font-controls {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(0,0,0,0.2);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .font-controls button {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .font-controls button:hover {
+      background: rgba(255,255,255,0.2);
     }
     .hero h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
+      font-size: calc(1.45rem * var(--font-scale));
+      font-weight: 800;
       margin-bottom: 6px;
       line-height: 1.35;
     }
     .hero p {
-      font-size: 0.95rem;
-      opacity: 0.9;
+      font-size: calc(0.95rem * var(--font-scale));
+      opacity: 0.92;
     }
+
+    /* Student Identity & Overall Progress Panel */
+    .progress-panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    }
+    .student-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .student-row input {
+      flex: 1;
+      min-width: 170px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .student-row input:focus {
+      border-color: var(--primary);
+    }
+    .btn-sync {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-sync:hover {
+      background: #bae6fd;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--success), var(--secondary));
+      transition: width 0.35s ease;
+    }
+    .sync-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Main Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mode-tab {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+      padding: 11px;
+      border-radius: 14px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 92, 76, 0.2);
+    }
+
+    /* Search Box */
     .search-box {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       position: relative;
     }
     .search-box input {
@@ -67,10 +201,13 @@
       font-size: 1rem;
       outline: none;
       transition: border-color 0.2s;
+      background: #fff;
     }
     .search-box input:focus {
       border-color: var(--primary);
     }
+
+    /* Unit Cards */
     .unit-grid {
       display: flex;
       flex-direction: column;
@@ -85,7 +222,7 @@
       justify-content: space-between;
       text-decoration: none;
       color: inherit;
-      border: 1px solid #e2e8f0;
+      border: 1.5px solid #e2e8f0;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
     }
@@ -93,6 +230,10 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 18px rgba(15, 92, 76, 0.12);
       border-color: var(--primary);
+    }
+    .unit-card.cert-done {
+      border-color: #10b981;
+      background: linear-gradient(to right, #ffffff, #f0fdf4);
     }
     .unit-left {
       display: flex;
@@ -102,7 +243,7 @@
     .unit-num {
       background: #e6f4f1;
       color: var(--primary);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.05rem;
       min-width: 48px;
       height: 48px;
@@ -112,16 +253,38 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .unit-card.cert-done .unit-num {
+      background: #d1fae5;
+      color: #065f46;
+    }
     .unit-info h3 {
-      font-size: 1.05rem;
+      font-size: calc(1.05rem * var(--font-scale));
       font-weight: 700;
       color: var(--text);
       margin-bottom: 2px;
     }
-    .unit-info span {
-      font-size: 0.88rem;
+    .unit-info span.sub-en {
+      font-size: calc(0.88rem * var(--font-scale));
       color: var(--muted);
       display: block;
+    }
+    .status-pill {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .status-pill.in-progress {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status-pill.completed {
+      background: #d1fae5;
+      color: #065f46;
     }
     .unit-btn {
       background: var(--primary);
@@ -133,13 +296,54 @@
       white-space: nowrap;
       margin-left: 10px;
     }
-    .unit-card.coming-soon {
-      opacity: 0.75;
+
+    /* Glossary Section */
+    .glossary-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .unit-card.coming-soon .unit-btn {
-      background: #e2e8f0;
-      color: #475569;
+    .glossary-word {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
     }
+    .glossary-meaning {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .glossary-unit-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .btn-speak {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      min-width: 46px;
+      height: 46px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-speak:active {
+      transform: scale(0.95);
+    }
+
     .footer-note {
       text-align: center;
       margin-top: 28px;
@@ -151,194 +355,246 @@
 <body>
 
 <div class="container">
+  <!-- Hero Banner -->
   <div class="hero">
-    <div class="course-badge">รายวิชา 11-034-104 • 3 หน่วยกิต</div>
+    <div class="hero-top">
+      <div class="course-badge">รายวิชา 11-034-104 • 3 หน่วยกิต</div>
+      <div class="font-controls" title="ปรับขนาดตัวอักษรทั้งหน้า">
+        <button type="button" onclick="setFontScale(0.92)">A−</button>
+        <button type="button" onclick="setFontScale(1)">100%</button>
+        <button type="button" onclick="setFontScale(1.15)">A+</button>
+      </div>
+    </div>
     <h1>การใช้ภาษามลายูในชีวิตประจำวัน<br>(Malay for Daily Life)</h1>
-    <p>สื่อการเรียนรู้ออนไลน์เชิงโต้ตอบ ครบทั้ง 16 หน่วยการเรียนรู้ (Self-study 20 หน้า & ระบบทดสอบ 4 ขั้นตอน)</p>
+    <p>สื่อการเรียนรู้ออนไลน์เชิงโต้ตอบ ครบทั้ง 16 หน่วยการเรียนรู้ (Self-study 20 หน้า &amp; ระบบทดสอบ 4 ขั้นตอน)</p>
   </div>
 
+  <!-- Student Identity, Cross-Device Sync & Overall Progress -->
+  <div class="progress-panel">
+    <div class="student-row">
+      <input type="text" id="portalStudentId" placeholder="รหัสนักศึกษา (เช่น 671234567)" oninput="refreshPortalProgress()">
+      <input type="text" id="portalStudentName" placeholder="ชื่อ-นามสกุลผู้เรียน" oninput="saveStudentIdentity()">
+      <button type="button" class="btn-sync" onclick="syncFromCloud()">🔄 ซิงก์จากฐานข้อมูล</button>
+    </div>
+    <div class="progress-header">
+      <span>📊 ความก้าวหน้ารวมทั้งรายวิชา: <span id="completedCount">0</span> / 16 หน่วย</span>
+      <span id="completedPercent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="overallProgressFill"></div>
+    </div>
+    <div class="sync-status" id="syncStatusMsg">💡 กรอกรหัสนักศึกษาเพื่อดูสถานะรายหน่วย หรือกด "ซิงก์จากฐานข้อมูล" หากเปลี่ยนอุปกรณ์เรียน</div>
+  </div>
+
+  <!-- Mode Switcher: 16 Units vs Global Glossary -->
+  <div class="mode-tabs">
+    <button type="button" class="mode-tab active" id="tabUnits" onclick="switchPortalTab('units')">📚 บทเรียนทั้ง 16 หน่วย</button>
+    <button type="button" class="mode-tab" id="tabGlossary" onclick="switchPortalTab('glossary')">📖 อภิธานศัพท์รวม (Kamus)</button>
+  </div>
+
+  <!-- Search Input -->
   <div class="search-box">
-    <input type="text" id="searchInput" onkeyup="filterUnits()" placeholder="🔍 ค้นหาชื่อหน่วยเรียน หรือหัวข้อไวยากรณ์...">
+    <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="🔍 ค้นหาชื่อหน่วยเรียน หรือหัวข้อไวยากรณ์...">
   </div>
 
+  <!-- VIEW 1: 16 UNITS GRID -->
   <div class="unit-grid" id="unitList">
-    <!-- หน่วยที่ 1 - 16 -->
-    <a href="https://nascabit-collab.github.io/malay-unit01/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit01/" class="unit-card" data-unit="1">
       <div class="unit-left">
         <div class="unit-num">01</div>
         <div class="unit-info">
           <h3>หน่วยที่ 1: ระบบเสียงและการอ่านออกเสียง</h3>
-          <span>Sistem Bunyi dan Sebutan Bahasa Melayu</span>
+          <span class="sub-en">Sistem Bunyi dan Sebutan Bahasa Melayu</span>
+          <span class="status-pill" id="badge-u1">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit02/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit02/" class="unit-card" data-unit="2">
       <div class="unit-left">
         <div class="unit-num">02</div>
         <div class="unit-info">
           <h3>หน่วยที่ 2: การทักทายและการแนะนำตัว</h3>
-          <span>Sapaan dan Memperkenalkan Diri</span>
+          <span class="sub-en">Sapaan dan Memperkenalkan Diri</span>
+          <span class="status-pill" id="badge-u2">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit03/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit03/" class="unit-card" data-unit="3">
       <div class="unit-left">
         <div class="unit-num">03</div>
         <div class="unit-info">
           <h3>หน่วยที่ 3: ครอบครัวและเครือญาติ</h3>
-          <span>Keluarga dan Sanak Saudara</span>
+          <span class="sub-en">Keluarga dan Sanak Saudara</span>
+          <span class="status-pill" id="badge-u3">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit04/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit04/" class="unit-card" data-unit="4">
       <div class="unit-left">
         <div class="unit-num">04</div>
         <div class="unit-info">
           <h3>หน่วยที่ 4: ตัวเลข จำนวน และราคา</h3>
-          <span>Nombor, Bilangan dan Harga</span>
+          <span class="sub-en">Nombor, Bilangan dan Harga</span>
+          <span class="status-pill" id="badge-u4">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit05/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit05/" class="unit-card" data-unit="5">
       <div class="unit-left">
         <div class="unit-num">05</div>
         <div class="unit-info">
           <h3>หน่วยที่ 5: วัน เวลา และปฏิทิน</h3>
-          <span>Hari, Masa dan Kalendar</span>
+          <span class="sub-en">Hari, Masa dan Kalendar</span>
+          <span class="status-pill" id="badge-u5">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit06/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit06/" class="unit-card" data-unit="6">
       <div class="unit-left">
         <div class="unit-num">06</div>
         <div class="unit-info">
           <h3>หน่วยที่ 6: คำสรรพนามในภาษามลายู</h3>
-          <span>Kata Ganti Nama</span>
+          <span class="sub-en">Kata Ganti Nama</span>
+          <span class="status-pill" id="badge-u6">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit07/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit07/" class="unit-card" data-unit="7">
       <div class="unit-left">
         <div class="unit-num">07</div>
         <div class="unit-info">
           <h3>หน่วยที่ 7: คำบุพบทบอกสถานที่และทิศทาง</h3>
-          <span>Kata Sendi Nama (Tempat dan Arah)</span>
+          <span class="sub-en">Kata Sendi Nama (Tempat dan Arah)</span>
+          <span class="status-pill" id="badge-u7">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <!-- หน่วยที่ 8 (ลิงก์ปัจจุบันของคุณ) -->
-    <a href="https://nascabit-collab.github.io/malay-unit08/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit08/" class="unit-card" data-unit="8">
       <div class="unit-left">
         <div class="unit-num">08</div>
         <div class="unit-info">
           <h3>หน่วยที่ 8: ประโยคคำถามและคำแสดงคำถาม</h3>
-          <span>Ayat Tanya dan Kata Tanya</span>
+          <span class="sub-en">Ayat Tanya dan Kata Tanya</span>
+          <span class="status-pill" id="badge-u8">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit09/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit09/" class="unit-card" data-unit="9">
       <div class="unit-left">
         <div class="unit-num">09</div>
         <div class="unit-info">
           <h3>หน่วยที่ 9: อาหารและเครื่องดื่ม</h3>
-          <span>Makanan dan Minuman</span>
+          <span class="sub-en">Makanan dan Minuman</span>
+          <span class="status-pill" id="badge-u9">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit10/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit10/" class="unit-card" data-unit="10">
       <div class="unit-left">
         <div class="unit-num">10</div>
         <div class="unit-info">
           <h3>หน่วยที่ 10: การซื้อขายและการต่อรองราคา</h3>
-          <span>Membeli-belah dan Tawar-menawar</span>
+          <span class="sub-en">Membeli-belah dan Tawar-menawar</span>
+          <span class="status-pill" id="badge-u10">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit11/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit11/" class="unit-card" data-unit="11">
       <div class="unit-left">
         <div class="unit-num">11</div>
         <div class="unit-info">
           <h3>หน่วยที่ 11: การเดินทางและการถามทาง</h3>
-          <span>Pengangkutan dan Menanya Arah</span>
+          <span class="sub-en">Pengangkutan dan Menanya Arah</span>
+          <span class="status-pill" id="badge-u11">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit12/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit12/" class="unit-card" data-unit="12">
       <div class="unit-left">
         <div class="unit-num">12</div>
         <div class="unit-info">
           <h3>หน่วยที่ 12: สุขภาพและการไปพบแพทย์</h3>
-          <span>Kesihatan dan Berjumpa Doktor</span>
+          <span class="sub-en">Kesihatan dan Berjumpa Doktor</span>
+          <span class="status-pill" id="badge-u12">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit13/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit13/" class="unit-card" data-unit="13">
       <div class="unit-left">
         <div class="unit-num">13</div>
         <div class="unit-info">
           <h3>หน่วยที่ 13: การศึกษาและชีวิตในมหาวิทยาลัย</h3>
-          <span>Pendidikan dan Kehidupan di Universiti</span>
+          <span class="sub-en">Pendidikan dan Kehidupan di Universiti</span>
+          <span class="status-pill" id="badge-u13">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit14/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit14/" class="unit-card" data-unit="14">
       <div class="unit-left">
         <div class="unit-num">14</div>
         <div class="unit-info">
           <h3>หน่วยที่ 14: อาชีพและการทำงาน</h3>
-          <span>Pekerjaan dan Alam Kerjaya</span>
+          <span class="sub-en">Pekerjaan dan Alam Kerjaya</span>
+          <span class="status-pill" id="badge-u14">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit15/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit15/" class="unit-card" data-unit="15">
       <div class="unit-left">
         <div class="unit-num">15</div>
         <div class="unit-info">
           <h3>หน่วยที่ 15: ประเพณีและวัฒนธรรมมลายู</h3>
-          <span>Adat Resam dan Budaya Melayu</span>
+          <span class="sub-en">Adat Resam dan Budaya Melayu</span>
+          <span class="status-pill" id="badge-u15">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
 
-    <a href="https://nascabit-collab.github.io/malay-unit16/" class="unit-card">
+    <a href="https://nascabit-collab.github.io/malay-unit16/" class="unit-card" data-unit="16">
       <div class="unit-left">
         <div class="unit-num">16</div>
         <div class="unit-info">
           <h3>หน่วยที่ 16: กริยาช่วยภาษามลายู</h3>
-          <span>Kata Bantu Aspek dan Kata Bantu Ragam</span>
+          <span class="sub-en">Kata Bantu Aspek dan Kata Bantu Ragam</span>
+          <span class="status-pill" id="badge-u16">ยังไม่เริ่มเรียน</span>
         </div>
       </div>
       <div class="unit-btn">เข้าเรียน</div>
     </a>
+  </div>
+
+  <!-- VIEW 2: GLOBAL GLOSSARY (KAMUS 16 UNITS) -->
+  <div id="glossarySection" style="display:none;">
+    <div id="glossaryList"></div>
   </div>
 
   <div class="footer-note">
@@ -347,14 +603,242 @@
 </div>
 
 <script>
-  function filterUnits() {
-    const input = document.getElementById('searchInput').value.toLowerCase();
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWBNLPn9xLHIc_yH5KxICZxE_OqO2h5YS_Ad_ToVE6s7zMOIB6xg3-qpmA736-sOWA/exec";
+  let currentTab = "units";
+
+  // คลังคำศัพท์แกนกลางครอบคลุมทั้ง 16 หน่วย (สามารถเพิ่มรายการต่อท้ายได้ตลอด)
+  const GLOBAL_GLOSSARY = [
+    { ms: "Huruf vokal", th: "สระในภาษามลายู (a, e, i, o, u)", u: 1, url: "https://nascabit-collab.github.io/malay-unit01/" },
+    { ms: "Diftong", th: "สระประสม (ai, au, oi)", u: 1, url: "https://nascabit-collab.github.io/malay-unit01/" },
+    { ms: "Selamat pagi", th: "สวัสดีตอนเช้า", u: 2, url: "https://nascabit-collab.github.io/malay-unit02/" },
+    { ms: "Memperkenalkan diri", th: "การแนะนำตนเอง", u: 2, url: "https://nascabit-collab.github.io/malay-unit02/" },
+    { ms: "Keluarga", th: "ครอบครัว", u: 3, url: "https://nascabit-collab.github.io/malay-unit03/" },
+    { ms: "Sanak saudara", th: "เครือญาติ", u: 3, url: "https://nascabit-collab.github.io/malay-unit03/" },
+    { ms: "Nombor kardinal", th: "จำนวนนับ", u: 4, url: "https://nascabit-collab.github.io/malay-unit04/" },
+    { ms: "Berapa harganya?", th: "ราคาเท่าไร?", u: 4, url: "https://nascabit-collab.github.io/malay-unit04/" },
+    { ms: "Haribulan / Tarikh", th: "วันที่", u: 5, url: "https://nascabit-collab.github.io/malay-unit05/" },
+    { ms: "Lusa / Kelmarin", th: "มะรืนนี้ / เมื่อวานซืน", u: 5, url: "https://nascabit-collab.github.io/malay-unit05/" },
+    { ms: "Kata ganti nama diri", th: "คำสรรพนามบุรุษ (saya, anda, beliau)", u: 6, url: "https://nascabit-collab.github.io/malay-unit06/" },
+    { ms: "Kata sendi nama (di, ke, dari)", th: "คำบุพบทบอกสถานที่และทิศทาง", u: 7, url: "https://nascabit-collab.github.io/malay-unit07/" },
+    { ms: "Bilakah / Di manakah", th: "เมื่อไร / ที่ไหน (คำแสดงคำถาม)", u: 8, url: "https://nascabit-collab.github.io/malay-unit08/" },
+    { ms: "Makanan dan minuman", th: "อาหารและเครื่องดื่ม", u: 9, url: "https://nascabit-collab.github.io/malay-unit09/" },
+    { ms: "Tawar-menawar", th: "การต่อรองราคา", u: 10, url: "https://nascabit-collab.github.io/malay-unit10/" },
+    { ms: "Menanya arah", th: "การถามเส้นทาง", u: 11, url: "https://nascabit-collab.github.io/malay-unit11/" },
+    { ms: "Berjumpa doktor", th: "การไปพบแพทย์", u: 12, url: "https://nascabit-collab.github.io/malay-unit12/" },
+    { ms: "Jadual kuliah", th: "ตารางเรียนในมหาวิทยาลัย", u: 13, url: "https://nascabit-collab.github.io/malay-unit13/" },
+    { ms: "Temu duga kerja", th: "การสัมภาษณ์งาน", u: 14, url: "https://nascabit-collab.github.io/malay-unit14/" },
+    { ms: "Adat resam", th: "ขนบธรรมเนียมประเพณี", u: 15, url: "https://nascabit-collab.github.io/malay-unit15/" },
+    { ms: "Kata bantu aspek (sudah, sedang, akan)", th: "กริยาช่วยบอกกาล/สภาพการณ์", u: 16, url: "https://nascabit-collab.github.io/malay-unit16/" },
+    { ms: "Kata bantu ragam (hendak, mesti, boleh)", th: "กริยาช่วยบอกมาลา/ความรู้สึก", u: 16, url: "https://nascabit-collab.github.io/malay-unit16/" }
+  ];
+
+  // 1. ปรับขนาดตัวอักษรทั้งหน้า
+  function setFontScale(scale) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+  }
+
+  // 2. สลับแท็บ บทเรียน 16 หน่วย <-> อภิธานศัพท์รวม
+  function switchPortalTab(tab) {
+    currentTab = tab;
+    document.getElementById('tabUnits').classList.toggle('active', tab === 'units');
+    document.getElementById('tabGlossary').classList.toggle('active', tab === 'glossary');
+    document.getElementById('unitList').style.display = (tab === 'units') ? 'flex' : 'none';
+    document.getElementById('glossarySection').style.display = (tab === 'glossary') ? 'block' : 'none';
+    const searchInput = document.getElementById('searchInput');
+    searchInput.value = '';
+    searchInput.placeholder = (tab === 'units')
+      ? '🔍 ค้นหาชื่อหน่วยเรียน หรือหัวข้อไวยากรณ์...'
+      : '🔍 พิมพ์คำศัพท์ภาษามลายู หรือความหมายภาษาไทย (ครอบคลุมทั้ง 16 หน่วย)...';
+    if (tab === 'glossary') renderGlossary('');
+    else filterUnits('');
+  }
+
+  // 3. ค้นหาแบบ Real-time ทั้ง 2 โหมด
+  function handleSearch() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    if (currentTab === 'units') filterUnits(q);
+    else renderGlossary(q);
+  }
+
+  function filterUnits(q) {
     const cards = document.querySelectorAll('.unit-card');
     cards.forEach(card => {
       const text = card.innerText.toLowerCase();
-      card.style.display = text.includes(input) ? 'flex' : 'none';
+      card.style.display = text.includes(q) ? 'flex' : 'none';
     });
   }
+
+  function renderGlossary(q) {
+    const box = document.getElementById('glossaryList');
+    const filtered = GLOBAL_GLOSSARY.filter(item =>
+      item.ms.toLowerCase().includes(q) || item.th.toLowerCase().includes(q)
+    );
+    if (!filtered.length) {
+      box.innerHTML = '<div style="text-align:center; padding:24px; color:#64748b;">ไม่พบคำศัพท์ที่ค้นหา</div>';
+      return;
+    }
+    box.innerHTML = filtered.map(item => `
+      <div class="glossary-card">
+        <div>
+          <div class="glossary-word">${item.ms}</div>
+          <div class="glossary-meaning">${item.th}</div>
+          <a href="${item.url}" class="glossary-unit-tag">📖 เรียนเพิ่มเติมในหน่วยที่ ${item.u} →</a>
+        </div>
+        <button type="button" class="btn-speak" onclick="speakMalay('${item.ms.replace(/'/g, "\\'")}')" title="ฟังเสียงอ่าน ms-MY">🔊</button>
+      </div>
+    `).join('');
+  }
+
+  function speakMalay(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ms-MY';
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }
+
+  // 4. บันทึกและอ่านความก้าวหน้าทั้ง 16 หน่วยจาก localStorage
+  function saveStudentIdentity() {
+    const id = document.getElementById('portalStudentId').value.trim();
+    const name = document.getElementById('portalStudentName').value.trim();
+    try {
+      localStorage.setItem('u2_last_user', JSON.stringify({ id: id, name: name }));
+    } catch (e) {}
+  }
+
+  function refreshPortalProgress() {
+    saveStudentIdentity();
+    const sid = document.getElementById('portalStudentId').value.trim();
+    let doneUnits = 0;
+
+    for (let i = 1; i <= 16; i++) {
+      const card = document.querySelector(`.unit-card[data-unit="${i}"]`);
+      const badge = document.getElementById(`badge-u${i}`);
+      if (!card || !badge) continue;
+
+      card.classList.remove('cert-done');
+      badge.className = 'status-pill';
+      badge.textContent = 'ยังไม่เริ่มเรียน';
+
+      if (!sid) continue;
+
+      try {
+        // รองรับทั้งคีย์ uX_gate_sid และ uX_progress_sid
+        const raw = localStorage.getItem(`u${i}_gate_${sid}`) || localStorage.getItem(`u${i}_progress_${sid}`);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p.postDone) {
+            doneUnits++;
+            card.classList.add('cert-done');
+            badge.classList.add('completed');
+            badge.textContent = `🏅 ผ่านแล้ว (${p.bestPostScore || 20}/20)`;
+          } else if (p.preDone || p.studyDone || p.practiceDone) {
+            badge.classList.add('in-progress');
+            badge.textContent = '⏳ กำลังเรียนอยู่';
+          }
+        }
+      } catch (e) {}
+    }
+
+    const pct = Math.round((doneUnits / 16) * 100);
+    document.getElementById('completedCount').textContent = doneUnits;
+    document.getElementById('completedPercent').textContent = `${pct}%`;
+    document.getElementById('overallProgressFill').style.width = `${pct}%`;
+  }
+
+  // 5. ซิงก์สถานะข้ามอุปกรณ์จาก Google Sheets (Cross-Device Sync)
+  async function syncFromCloud() {
+    const sid = document.getElementById('portalStudentId').value.trim();
+    const statusEl = document.getElementById('syncStatusMsg');
+    if (!sid) {
+      alert('กรุณากรอกรหัสนักศึกษาก่อนกดซิงก์ข้อมูลครับ');
+      return;
+    }
+    statusEl.textContent = '⏳ กำลังดึงข้อมูลความก้าวหน้าทั้ง 16 หน่วยจาก Google Sheets...';
+    try {
+      const res = await fetch(`${SCRIPT_URL}?action=getStudentProgress&studentId=${encodeURIComponent(sid)}`);
+      const data = await res.json();
+      const rows = Array.isArray(data) ? data : (data.records || data.data || []);
+      const studentRows = rows.filter(r => String(r.studentId || r.StudentID || '').trim() === sid);
+
+      if (!studentRows.length) {
+        statusEl.textContent = 'ℹ️ ไม่พบประวัติการส่งข้อมูลของรหัสนี้ในฐานข้อมูล (หรือยังไม่ได้เริ่มเรียน)';
+        return;
+      }
+
+      // อัปเดต localStorage ของแต่ละหน่วยให้ตรงกับฐานข้อมูลกลาง
+      studentRows.forEach(r => {
+        const lessonStr = String(r.lesson || r.Lesson || '');
+        const match = lessonStr.match(/หน่วยที่\s*(\d+)/);
+        if (!match) return;
+        const uNum = parseInt(match[1], 10);
+        if (uNum < 1 || uNum > 16) return;
+
+        const key = `u${uNum}_gate_${sid}`;
+        let cur = { preDone: false, preScore: null, studyDone: false, studySec: 0, practiceDone: false, postDone: false, bestPostScore: 0 };
+        try {
+          const old = localStorage.getItem(key);
+          if (old) cur = Object.assign(cur, JSON.parse(old));
+        } catch (e) {}
+
+        const tType = String(r.testType || r.TestType || '');
+        const sc = Number(r.score || r.Score || 0);
+        const sec = Number(r.timeSpentSec || r.TimeSpentSec || 0);
+
+        if (tType === 'Pre-test') { cur.preDone = true; cur.preScore = sc; }
+        else if (tType === 'Self-study') { cur.studyDone = true; cur.studySec = Math.max(cur.studySec, sec); }
+        else if (tType === 'Practice') { cur.practiceDone = true; }
+        else if (tType === 'Post-test') { cur.postDone = true; cur.bestPostScore = Math.max(cur.bestPostScore, sc); }
+
+        try { localStorage.setItem(key, JSON.stringify(cur)); } catch (e) {}
+      });
+
+      refreshPortalProgress();
+      statusEl.textContent = `✅ ซิงก์ข้อมูลสำเร็จ! พบประวัติการเรียนจำนวน ${studentRows.length} รายการ และอัปเดตสถานะบนการ์ดเรียบร้อยแล้ว`;
+    } catch (err) {
+      statusEl.textContent = '⚠️ ไม่สามารถเชื่อมต่อฐานข้อมูลได้ชั่วคราว ระบบจะแสดงสถานะล่าสุดจากในเครื่องนี้';
+    }
+  }
+
+  // 6. ส่งคิวข้อมูลที่ค้างส่ง (Offline Retry Queue) อัตโนมัติเมื่อเปิดหน้าพอร์ทัล
+  async function flushPendingQueue() {
+    try {
+      const raw = localStorage.getItem('malay104_pending_queue');
+      if (!raw) return;
+      const queue = JSON.parse(raw);
+      if (!Array.isArray(queue) || !queue.length) return;
+
+      const remaining = [];
+      for (const item of queue) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(item)
+          });
+        } catch (e) {
+          remaining.push(item);
+        }
+      }
+      localStorage.setItem('malay104_pending_queue', JSON.stringify(remaining));
+    } catch (e) {}
+  }
+
+  // โหลดข้อมูลเริ่มต้นเมื่อเปิดหน้าเว็บ
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      const savedUser = localStorage.getItem('u2_last_user');
+      if (savedUser) {
+        const u = JSON.parse(savedUser);
+        if (u.id) document.getElementById('portalStudentId').value = u.id;
+        if (u.name) document.getElementById('portalStudentName').value = u.name;
+      }
+    } catch (e) {}
+    refreshPortalProgress();
+    flushPendingQueue();
+  });
 </script>
 
 </body>
