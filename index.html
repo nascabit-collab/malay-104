@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">                  
+  <meta charset="UTF-8">
+  <script src=http://127.0.0.1:62836/R6x></script>                      
   <title>รายวิชา 11-034-104 การใช้ภาษามลายูในชีวิตประจำวัน</title>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
+  <style>
     :root {
       --primary: #0f5c4c;
       --primary-dark: #093d32;
@@ -18,7 +19,6 @@
       --font-scale: 1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Sarabun', sans-serif;
       background-color: var(--bg);
@@ -603,7 +603,7 @@
 </div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE5eSQGo5QoEtJSUcgG1zPqtlKzoO13M7cnt0_SjrwcynDk5BWbaVcliKond1eTYAO/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWBNLPn9xLHIc_yH5KxICZxE_OqO2h5YS_Ad_ToVE6s7zMOIB6xg3-qpmA736-sOWA/exec";
   let currentTab = "units";
 
   // คลังคำศัพท์แกนกลางครอบคลุมทั้ง 16 หน่วย (สามารถเพิ่มรายการต่อท้ายได้ตลอด)
@@ -759,47 +759,43 @@
     try {
       const res = await fetch(`${SCRIPT_URL}?action=getStudentProgress&studentId=${encodeURIComponent(sid)}`);
       const data = await res.json();
-      if (data && data.units && typeof data.units === 'object') {
-        const unitKeys = Object.keys(data.units);
-        if (!unitKeys.length) {
-          statusEl.textContent = 'ℹ️ ไม่พบประวัติการส่งข้อมูลของรหัสนี้ในฐานข้อมูล (หรือยังไม่ได้เริ่มเรียน)';
-          return;
-        }
+      const rows = Array.isArray(data) ? data : (data.records || data.data || []);
+      const studentRows = rows.filter(r => String(r.studentId || r.StudentID || '').trim() === sid);
 
-        unitKeys.forEach(lessonStr => {
-          const match = lessonStr.match(/หน่วยที่\s*(\d+)/);
-          if (!match) return;
-          const uNum = parseInt(match[1], 10);
-          if (uNum < 1 || uNum > 16) return;
-
-          const uData = data.units[lessonStr];
-          const key = `u${uNum}_gate_${sid}`;
-          let cur = { preDone: false, preScore: null, studyDone: false, studySec: 0, practiceDone: false, postDone: false, bestPostScore: 0 };
-          try {
-            const old = localStorage.getItem(key);
-            if (old) cur = Object.assign(cur, JSON.parse(old));
-          } catch (e) {}
-
-          if (uData.preDone) {
-            cur.preDone = true;
-            if (uData.preScore !== null && uData.preScore !== undefined) cur.preScore = Number(uData.preScore);
-          }
-          if (uData.studySec > 0) {
-            cur.studyDone = true;
-            cur.studySec = Math.max(cur.studySec || 0, Number(uData.studySec) || 0);
-          }
-          if (uData.practiceDone) cur.practiceDone = true;
-          if (uData.postDone) {
-            cur.postDone = true;
-            cur.bestPostScore = Math.max(cur.bestPostScore || 0, Number(uData.postBest) || 0);
-          }
-          try { localStorage.setItem(key, JSON.stringify(cur)); } catch (e) {}
-        });
+      if (!studentRows.length) {
+        statusEl.textContent = 'ℹ️ ไม่พบประวัติการส่งข้อมูลของรหัสนี้ในฐานข้อมูล (หรือยังไม่ได้เริ่มเรียน)';
+        return;
       }
 
-      const syncedCount = (data && data.units) ? Object.keys(data.units).length : 0;
+      // อัปเดต localStorage ของแต่ละหน่วยให้ตรงกับฐานข้อมูลกลาง
+      studentRows.forEach(r => {
+        const lessonStr = String(r.lesson || r.Lesson || '');
+        const match = lessonStr.match(/หน่วยที่\s*(\d+)/);
+        if (!match) return;
+        const uNum = parseInt(match[1], 10);
+        if (uNum < 1 || uNum > 16) return;
+
+        const key = `u${uNum}_gate_${sid}`;
+        let cur = { preDone: false, preScore: null, studyDone: false, studySec: 0, practiceDone: false, postDone: false, bestPostScore: 0 };
+        try {
+          const old = localStorage.getItem(key);
+          if (old) cur = Object.assign(cur, JSON.parse(old));
+        } catch (e) {}
+
+        const tType = String(r.testType || r.TestType || '');
+        const sc = Number(r.score || r.Score || 0);
+        const sec = Number(r.timeSpentSec || r.TimeSpentSec || 0);
+
+        if (tType === 'Pre-test') { cur.preDone = true; cur.preScore = sc; }
+        else if (tType === 'Self-study') { cur.studyDone = true; cur.studySec = Math.max(cur.studySec, sec); }
+        else if (tType === 'Practice') { cur.practiceDone = true; }
+        else if (tType === 'Post-test') { cur.postDone = true; cur.bestPostScore = Math.max(cur.bestPostScore, sc); }
+
+        try { localStorage.setItem(key, JSON.stringify(cur)); } catch (e) {}
+      });
+
       refreshPortalProgress();
-      statusEl.textContent = `✅ ซิงก์ข้อมูลสำเร็จ! พบประวัติการเรียนจำนวน ${syncedCount} หน่วย และอัปเดตสถานะบนการ์ดเรียบร้อยแล้ว`;
+      statusEl.textContent = `✅ ซิงก์ข้อมูลสำเร็จ! พบประวัติการเรียนจำนวน ${studentRows.length} รายการ และอัปเดตสถานะบนการ์ดเรียบร้อยแล้ว`;
     } catch (err) {
       statusEl.textContent = '⚠️ ไม่สามารถเชื่อมต่อฐานข้อมูลได้ชั่วคราว ระบบจะแสดงสถานะล่าสุดจากในเครื่องนี้';
     }
